@@ -75,7 +75,7 @@ const App = () => {
     useState(null);
   const [noteText, setNoteText] = useState("");
 
-  // therapists directory
+  // therapists directory (ONLY for Find tab)
   const therapists = [
     {
       id: 1,
@@ -109,23 +109,30 @@ const App = () => {
     },
   ];
 
-  // therapists who already accepted the connection (for MyTherapists tab)
-  const connectedTherapists = [therapists[0], therapists[2]];
+  // therapists who already accepted the connection (for MyTherapists tab ONLY)
+  const connectedTherapists = [
+    {
+      id: 101,
+      name: "Chantal Dixon",
+      title: "Speech-Language Pathologist",
+      experience: "12 years experience",
+      fee: 135,
+      rating: 4.9,
+      location: "Online & New Orleans, LA",
+      tags: ["Speech", "Language", "Autism", "Parent Coaching"],
+    },
+  ];
 
   // which therapist is selected in MyTherapists
   const [selectedTherapist, setSelectedTherapist] = useState(
     connectedTherapists[0]
   );
 
-  // availability per therapist in MyTherapists
+  // availability per therapist in MyTherapists (keyed by connected therapist IDs)
   const availabilityByTherapist = {
-    1: [
+    101: [
       { id: 1, day: 20, label: "Nov 20 • 4:00 PM" },
       { id: 2, day: 22, label: "Nov 22 • 5:00 PM" },
-    ],
-    3: [
-      { id: 3, day: 25, label: "Nov 25 • 3:00 PM" },
-      { id: 4, day: 27, label: "Nov 27 • 3:30 PM" },
     ],
   };
 
@@ -176,7 +183,7 @@ const App = () => {
       {
         id: prev.length + 1,
         therapist: therapist.name,
-        child: "Emma",
+        child: "Emma", // still stored, just not shown in UI for sessions
         day: slot.day,
         label: slot.label,
       },
@@ -258,7 +265,7 @@ const App = () => {
 
   const DashboardScreen = () => (
     <div className="screen">
-      <Header title="Parent Dashboard" />
+      <Header title="Welcome, Sushma" />
       <div className="screen-body">
         {/* Stats grid */}
         <div className="grid-2">
@@ -327,8 +334,7 @@ const App = () => {
             <div className="next-session">
               <div>
                 <div className="next-main">
-                  {scheduledSessions[0].child} with{" "}
-                  {scheduledSessions[0].therapist}
+                  Session with {scheduledSessions[0].therapist}
                 </div>
                 <div className="next-sub">
                   {scheduledSessions[0].label} • Online
@@ -455,15 +461,13 @@ const App = () => {
             <span className="filter-label">Cost:</span>
             <div className="chip-row">
               <button
-                className={`chip ${costFilter === "Low" ? "chip-active" : ""
-                  }`}
+                className={`chip ${costFilter === "Low" ? "chip-active" : ""}`}
                 onClick={() => setCostFilter("Low")}
               >
                 ≤ $120
               </button>
               <button
-                className={`chip ${costFilter === "Mid" ? "chip-active" : ""
-                  }`}
+                className={`chip ${costFilter === "Mid" ? "chip-active" : ""}`}
                 onClick={() => setCostFilter("Mid")}
               >
                 $120–$130
@@ -618,7 +622,7 @@ const App = () => {
                   <div key={s.id} className="calendar-session-row">
                     <span className="calendar-session-dot" />
                     <span className="calendar-session-text">
-                      {s.day} • {s.child} with {s.therapist} — {s.label}
+                      {s.day} • Session with {s.therapist} — {s.label}
                     </span>
                   </div>
                 ))}
@@ -751,7 +755,7 @@ const App = () => {
           </div>
         </div>
 
-        {/* Detailed bars (same data, more linear view) */}
+        {/* Detailed bars */}
         <div className="card section-card">
           <div className="section-title">Skill Areas Over Time</div>
           <div className="list-column">
@@ -779,10 +783,9 @@ const App = () => {
           </div>
           <div className="section-copy">
             These scores are based on session notes and completed tasks. This
-            week’s focus:{" "}
-            <strong>Communication</strong> and <strong>Daily routines</strong>.
-            Ask your therapist which 1–2 tiny habits at home will support these
-            areas the most.
+            week’s focus: <strong>Communication</strong> and{" "}
+            <strong>Daily routines</strong>. Ask your therapist which 1–2 tiny
+            habits at home will support these areas the most.
           </div>
         </div>
       </div>
@@ -809,8 +812,7 @@ const App = () => {
       </button>
 
       <button
-        className={`nav-item ${current === "marketplace" ? "nav-active" : ""
-          }`}
+        className={`nav-item ${current === "marketplace" ? "nav-active" : ""}`}
         onClick={() => setCurrent("marketplace")}
       >
         <Search size={20} />
